@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namma Kudla</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 bg-white shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0">
+                    <h1 class="flex items-center text-4xl font-extrabold tracking-tight text-gray-900">
+                        <span class="text-orange-500">Namma</span> Kudla<span class="text-yellow-400">.</span>
+                    </h1>
+                </div>
+                <nav class="hidden md:flex space-x-8 text-lg font-semibold">
+                    <a href="#" onclick="showView('home')" class="text-gray-600 hover:text-orange-500 transition duration-150 transform hover:scale-105">Home</a>
+                    <a href="#" onclick="showView('blog-list')" class="text-gray-600 hover:text-orange-500 transition duration-150 transform hover:scale-105">Blog</a>
+                    <a href="#" onclick="showView('destinations-list')" class="text-gray-600 hover:text-orange-500 transition duration-150 transform hover:scale-105">Destinations</a>
+                    <a href="#" onclick="showView('guides-list')" class="text-gray-600 hover:text-orange-500 transition duration-150 transform hover:scale-105">Guides</a>
+                    <a href="#" onclick="showView('travel-stories')" class="text-gray-600 hover:text-orange-500 transition duration-150 transform hover:scale-105">Stories</a>
+                    <a href="#" onclick="showView('dashboard')" class="text-gray-600 hover:text-orange-500 transition duration-150 transform hover:scale-105">Dashboard</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition duration-150">
+                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-2xl">
+            <div class="pt-2 pb-3 space-y-2 px-4 text-center">
+                <a href="#" onclick="showView('home'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-lg font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">Home</a>
+                <a href="#" onclick="showView('blog-list'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-lg font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">Blog</a>
+                <a href="#" onclick="showView('destinations-list'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-lg font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">Destinations</a>
+                <a href="#" onclick="showView('guides-list'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-lg font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">Guides</a>
+                <a href="#" onclick="showView('travel-stories'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-lg font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">Stories</a>
+                <a href="#" onclick="showView('dashboard'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-lg font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">Dashboard</a>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow pt-8 pb-16">
+        <div id="app-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 1. Home View -->
+            <section id="view-home" class="view-section space-y-16">
+                <!-- Banner and Overview -->
+                <div class="relative bg-gradient-to-r from-red-600 to-red-800 rounded-3xl overflow-hidden shadow-2xl p-8 sm:p-20 text-white card-glow">
+                    <!-- <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://placehold.co/1200x500/dc2626/ffffff?text=Coastal+Tuluva+Vibes');"></div> -->
+                    <div class="relative z-10 text-center space-y-6">
+                        <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight drop-shadow-lg">
+                            Mangalore: Where the Coast Meets Culture
+                        </h2>
+                        <p class="mt-4 text-xl sm:text-2xl font-light max-w-4xl mx-auto opacity-90">
+                            Discover the unique heartbeat of **Namma Kudla**—a vibrant blend of Tulu, Konkani, and Beary cultures, pristine beaches, and world-class culinary experiences.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 mt-10">
+                            <button onclick="showView('blog-list')" class="btn-primary px-8 py-3 rounded-full text-lg font-semibold bg-yellow-400 text-gray-900 hover:bg-yellow-300">
+                                <span data-lucide="compass" class="inline-block w-5 h-5 mr-2"></span> Start Exploring
+                            </button>
+                            <button onclick="showView('guides-list')" class="px-8 py-3 rounded-full text-lg font-semibold bg-white text-gray-900 shadow-md hover:bg-gray-100 transition duration-300">
+                                Connect with Guides
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!--  Posts Section -->
+                <div class="pt-8">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-yellow-400 pb-3">🔥 Trending Adventures</h3>
+                    <div id="featured-posts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    </div>
+                </div>
+
+                <!-- Popular Destinations Section -->
+                <div class="pt-8">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-yellow-400 pb-3"> Coastal Jewels</h3>
+                    <div id="popular-destinations-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                    <div class="flex flex-col md:flex-row items-center justify-between">
+                        <div class="md:w-1/2 space-y-3 mb-6 md:mb-0">
+                            <h4 class="text-3xl font-extrabold text-gray-900">Unlock Hidden Gems!</h4>
+                            <p class="text-gray-600 text-lg">Subscribe for exclusive local tips and cultural insights every week.</p>
+                        </div>
+                        <div class="md:w-1/2 flex flex-col sm:flex-row gap-3">
+                            <input type="email" placeholder="Your email address" class="flex-grow p-4 rounded-xl border-2 border-gray-300 focus:border-orange-500 focus:ring-orange-500 text-lg shadow-inner">
+                            <button class="btn-primary px-8 py-4 rounded-xl font-semibold text-lg w-full sm:w-auto">
+                                Sign Up
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="view-blog-list" class="view-section hidden pt-8">
+                <h2 class="text-5xl font-extrabold text-gray-900 mb-10 border-b pb-4">The Kudla Blogosphere</h2>
+
+                <div class="mb-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" id="post-search" placeholder="Search posts by keyword..." class="md:col-span-2 p-4 rounded-xl border-2 border-gray-300 shadow-lg focus:ring-orange-500 focus:border-orange-500">
+                    <select id="post-category-filter" onchange="filterPosts(this.value)" class="p-4 rounded-xl border-2 border-gray-300 shadow-lg focus:ring-orange-500 focus:border-orange-500">
+                        <option value="">All Categories</option>
+                        <option value="Cuisine">Local Cuisine</option>
+                        <option value="Beaches">Beaches & Coast</option>
+                        <option value="Culture">Culture & Heritage</option>
+                        <option value="Hidden Gems">Hidden Gems</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <!-- Main Post Area -->
+                    <div id="blog-posts-container" class="lg:col-span-2 space-y-12">
+                    
+                    </div>
+
+                    <!-- Sidebar -->
+                    <aside class="lg:col-span-1 space-y-10">
+                        <div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-orange-500">
+                            <h4 class="text-2xl font-bold mb-5 text-gray-900 border-b pb-3 flex items-center"><span data-lucide="tag" class="w-6 h-6 mr-2 text-yellow-500"></span>Categories</h4>
+                            <ul id="categories-list" class="space-y-3 text-gray-700">
+                                
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-orange-500">
+                            <h4 class="text-2xl font-bold mb-5 text-gray-900 border-b pb-3 flex items-center"><span data-lucide="clock" class="w-6 h-6 mr-2 text-yellow-500"></span>Recent Posts</h4>
+                            <ul id="recent-posts-list" class="space-y-4">
+                             
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            
+            <section id="view-single-post" class="view-section hidden max-w-5xl mx-auto pt-8">
+                <button onclick="showView('blog-list')" class="text-orange-600 hover:text-orange-800 font-bold mb-6 flex items-center transition duration-150">
+                    <span data-lucide="arrow-left" class="w-5 h-5 mr-2"></span> Back to All Posts
+                </button>
+                <div id="single-post-content" class="bg-white p-8 sm:p-12 rounded-2xl shadow-2xl space-y-8">
+                   
+                </div>
+
+                <!-- Comments Section -->
+                <div class="mt-12 p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
+                    <h4 class="text-3xl font-bold mb-6 text-gray-900 border-b pb-3 flex items-center"><span data-lucide="message-square" class="w-6 h-6 mr-2 text-orange-500"></span>Reader Discussion (3)</h4>
+                    <div id="comments-section" class="space-y-6 mb-8">
+                        <div class="border-b pb-4">
+                            <p class="font-bold text-gray-900">Rohan K.</p>
+                            <p class="text-xs text-gray-500 mb-2">2 days ago</p>
+                            <p class="text-gray-700">The fish thali recommendation was spot on! I visited Machali and it was the best meal of my trip. Thanks for the tip!</p>
+                        </div>
+                         <div class="border-b pb-4">
+                            <p class="font-bold text-gray-900">Guest User</p>
+                            <p class="text-xs text-gray-500 mb-2">1 day ago</p>
+                            <p class="text-gray-700">Great insights! I'm planning my trip next month and this article is gold.</p>
+                        </div>
+                        <div class="border-b pb-4">
+                            <p class="font-bold text-gray-900">Anusha S.</p>
+                            <p class="text-xs text-gray-500 mb-2">1 week ago</p>
+                            <p class="text-gray-700">Beautiful photos of Panambur beach. I wish I had known about the surfing lessons earlier!</p>
+                        </div>
+                    </div>
+
+                    <h5 class="text-2xl font-bold mb-4">Leave a Comment</h5>
+                    <textarea placeholder="Share your thoughts on this story..." rows="5" class="w-full p-4 rounded-xl border-2 border-gray-300 focus:border-orange-500 shadow-inner"></textarea>
+                    <button class="btn-primary px-8 py-3 rounded-xl mt-4 font-semibold text-lg">Post Comment</button>
+                </div>
+            </section>
+
+          
+            <section id="view-destinations-list" class="view-section hidden pt-8">
+                <h2 class="text-5xl font-extrabold text-gray-900 mb-10 border-b pb-4">Explore Kudla's Diverse Spots</h2>
+                <div id="destinations-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Destinations will be injected here -->
+                </div>
+            </section>
+
+            
+            <section id="view-single-destination" class="view-section hidden max-w-6xl mx-auto pt-8">
+                <button onclick="showView('destinations-list')" class="text-orange-600 hover:text-orange-800 font-bold mb-6 flex items-center transition duration-150">
+                    <span data-lucide="arrow-left" class="w-5 h-5 mr-2"></span> Back to Destinations
+                </button>
+                <div id="single-destination-content" class="bg-white p-8 sm:p-10 rounded-2xl shadow-2xl space-y-8">
+                    
+                </div>
+            </section>
+
+            <!-- 6. Guides List View -->
+            <section id="view-guides-list" class="view-section hidden pt-8">
+                <h2 class="text-5xl font-extrabold text-gray-900 mb-6 border-b pb-4">Meet Our Local Experts</h2>
+                <p class="text-xl text-gray-600 mb-12">These knowledgeable guides offer personalized insights into Kudla's culture, history, and cuisine.</p>
+                <div id="guides-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Guides will be injected here -->
+                </div>
+            </section>
+
+            <!-- 7. Guide Profile View -->
+            <section id="view-guide-profile" class="view-section hidden max-w-4xl mx-auto pt-8">
+                <button onclick="showView('guides-list')" class="text-orange-600 hover:text-orange-800 font-bold mb-6 flex items-center transition duration-150">
+                    <span data-lucide="arrow-left" class="w-5 h-5 mr-2"></span> Back to Guides
+                </button>
+                <div id="guide-profile-content" class="bg-white p-8 rounded-2xl shadow-2xl space-y-8">
+                    
+                </div>
+            </section>
+
+            <!-- 8. Travel Stories -->
+            <section id="view-travel-stories" class="view-section hidden pt-8">
+                <h2 class="text-5xl font-extrabold text-gray-900 mb-6 border-b pb-4">Community Travel Stories</h2>
+                <p class="text-xl text-gray-600 mb-10">Share your anecdotes, memorable moments, and personal insights from your Kudla adventures!</p>
+
+                <!-- New Story Form -->
+                <div class="bg-white p-8 rounded-2xl shadow-2xl border-l-4 border-yellow-400">
+                    <h3 class="text-3xl font-bold mb-4 text-gray-900 flex items-center"><span data-lucide="feather" class="w-6 h-6 mr-2 text-yellow-500"></span> Submit Your Story</h3>
+                    <input type="text" id="story-title" placeholder="A catchy title for your adventure..." class="w-full p-4 rounded-xl border-2 border-gray-300 mb-4 text-lg focus:border-orange-500 shadow-inner">
+                    <textarea id="story-content" placeholder="Tell us the full story! Anecdotes, insights, and memorable moments..." rows="7" class="w-full p-4 rounded-xl border-2 border-gray-300 mb-4 text-lg focus:border-orange-500 shadow-inner"></textarea>
+                    <button id="submit-story-btn" onclick="submitTravelStory()" class="btn-primary px-8 py-3 rounded-xl font-semibold text-lg w-full sm:w-auto">
+                        Post Story
+                    </button>
+                </div>
+
+                <!-- Story Feed -->
+                <h3 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-orange-500 pb-2">Example Community Feed</h3>
+                <div id="stories-feed" class="space-y-8">
+                    <!-- Stories will be injected here -->
+                </div>
+            </section>
+
+            <!-- 9. Dashboard Overview  -->
+            <section id="view-dashboard" class="view-section hidden pt-8">
+                <h2 class="text-5xl font-extrabold text-gray-900 mb-10 border-b pb-4">Admin Insights</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border-b-4 border-orange-500 card-glow">
+                        <p class="text-xl font-medium text-gray-500 flex items-center"><span data-lucide="book-open" class="w-6 h-6 mr-2 text-orange-500"></span>Total Blog Posts</p>
+                        <p class="text-5xl font-extrabold text-gray-900 mt-2">18</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border-b-4 border-yellow-500 card-glow">
+                        <p class="text-xl font-medium text-gray-500 flex items-center"><span data-lucide="users" class="w-6 h-6 mr-2 text-yellow-500"></span>Active Guides</p>
+                        <p class="text-5xl font-extrabold text-gray-900 mt-2">4</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border-b-4 border-blue-500 card-glow">
+                        <p class="text-xl font-medium text-gray-500 flex items-center"><span data-lucide="message-square" class="w-6 h-6 mr-2 text-blue-500"></span>Community Stories</p>
+                        <p id="story-count" class="text-5xl font-extrabold text-gray-900 mt-2">5</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-2xl">
+                    <h3 class="text-3xl font-bold mb-6 text-gray-900 border-b pb-3">Website Traffic Trends</h3>
+                    <div class="h-80 flex items-end justify-between p-4 bg-gray-50 rounded-xl bg-pattern">
+                        
+                        <div class="w-1/6 h-full flex flex-col justify-end items-center group cursor-pointer"><div class="bg-red-500 w-full rounded-t-lg transition-all duration-500 group-hover:bg-red-600 group-hover:shadow-lg" style="height: 60%;"></div><span class="text-sm mt-1 font-semibold text-gray-600">Jan</span></div><br>
+                        <div class="w-1/6 h-full flex flex-col justify-end items-center group cursor-pointer"><div class="bg-red-500 w-full rounded-t-lg transition-all duration-500 group-hover:bg-red-600 group-hover:shadow-lg" style="height: 75%;"></div><span class="text-sm mt-1 font-semibold text-gray-600">Feb</span></div><br>
+                        <div class="w-1/6 h-full flex flex-col justify-end items-center group cursor-pointer"><div class="bg-red-500 w-full rounded-t-lg transition-all duration-500 group-hover:bg-red-600 group-hover:shadow-lg" style="height: 90%;"></div><span class="text-sm mt-1 font-semibold text-gray-600">Mar</span></div><br>
+                        <div class="w-1/6 h-full flex flex-col justify-end items-center group cursor-pointer"><div class="bg-red-500 w-full rounded-t-lg transition-all duration-500 group-hover:bg-red-600 group-hover:shadow-lg" style="height: 70%;"></div><span class="text-sm mt-1 font-semibold text-gray-600">Apr</span></div><br>
+                        <div class="w-1/6 h-full flex flex-col justify-end items-center group cursor-pointer"><div class="bg-red-500 w-full rounded-t-lg transition-all duration-500 group-hover:bg-red-600 group-hover:shadow-lg" style="height: 85%;"></div><span class="text-sm mt-1 font-semibold text-gray-600">May</span></div><br>
+                        <div class="w-1/6 h-full flex flex-col justify-end items-center group cursor-pointer"><div class="bg-red-500 w-full rounded-t-lg transition-all duration-500 group-hover:bg-red-600 group-hover:shadow-lg" style="height: 95%;"></div><span class="text-sm mt-1 font-semibold text-gray-600">Jun</span></div><br>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+                <div class="col-span-1">
+                    <h4 class="text-2xl font-bold mb-4 text-orange-400">Namma Kudla</h4>
+                    <p class="text-gray-400 text-sm">Your ultimate guide to Mangalore's hidden gems and vibrant culture. Designed with passion for the Tuluva spirit.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 border-b border-gray-700 pb-1">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" onclick="showView('home')" class="hover:text-orange-500 transition duration-150">Home</a></li>
+                        <li><a href="#" onclick="showView('blog-list')" class="hover:text-orange-500 transition duration-150">Blog</a></li>
+                        <li><a href="#" onclick="showView('destinations-list')" class="hover:text-orange-500 transition duration-150">Destinations</a></li>
+                        <li><a href="#" onclick="showView('guides-list')" class="hover:text-orange-500 transition duration-150">Guides</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 border-b border-gray-700 pb-1">Connect</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center"><span data-lucide="mail" class="w-4 h-4 mr-2 text-yellow-400"></span>kripashetty1982@gmail.com</li>
+                        <li class="flex items-center"><span data-lucide="map-pin" class="w-4 h-4 mr-2 text-yellow-400"></span>Mangalore, India</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 border-b border-gray-700 pb-1">Follow Us</h4>
+                    <div class="flex space-x-5">
+                        <a href="https://www.instagram.com/kripashetty__/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-orange-500 transition duration-150 transform hover:scale-110" aria-label="Instagram"><span data-lucide="instagram" class="w-7 h-7"></span></a>
+                        <a href="https://www.linkedin.com/in/kripa-shetty-a2511237b/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-orange-500 transition duration-150 transform hover:scale-110" aria-label="LinkedIn"><span data-lucide="linkedin" class="w-7 h-7"></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-6 border-t border-gray-800 text-center text-sm text-gray-500">
+                Developed By Kripa Shetty
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
